@@ -1,0 +1,86 @@
+body {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  background: #f5f5f5;
+  min-height: 100vh;
+  margin: 0;
+}
+h1 { font-size: 20px; margin-bottom: 16px; }
+
+#game { display: flex; flex-direction: column; align-items: center; outline: none; }
+#grid-table { border-collapse: separate; border-spacing: 3px; }
+
+td {
+  width: 52px; height: 52px; text-align: center; vertical-align: middle;
+  border-radius: 6px; font-size: 12px; font-family: monospace;
+  cursor: default; transition: background .1s, color .1s, border-color .1s;
+  border: 1.5px solid transparent;
+}
+
+/* 見出しセル */
+td.header {
+  background: #e8e8e8;
+  border-color: #ccc;
+  color: #555;
+  font-weight: 500; font-size: 13px;
+}
+td.header.cursor  { background: #185FA5; border-color: #0C447C; color: #fff; }
+td.header.highlight { background: #B5D4F4; border-color: #378ADD; color: #0C447C; }
+
+/* ゲームセル（未発掘） */
+td.game {
+  background: #e8e8e8;
+  border-color: #ddd;
+  color: #888;
+}
+td.game.cursor    { background: #185FA5; border-color: #0C447C; color: #fff; }
+td.game.highlight { background: #B5D4F4; border-color: #378ADD; color: #0C447C; }
+
+/* 発掘済み（空） */
+td.dug {
+  background: #fff;
+  border-color: #ddd;
+  color: #aaa;
+  font-size: 11px;
+}
+td.dug.cursor { border-color: #378ADD; background: #fff; }
+
+/* 宝発見！ */
+td.treasure {
+  background: #FAEEDA; border-color: #EF9F27; color: #BA7517;
+  font-size: 18px;
+}
+td.treasure.cursor { background: #FAC775; border-color: #BA7517; }
+
+/* [0,0] コーナー */
+td.corner { background: transparent; border-color: transparent; }
+
+#pos {
+  font-size: 18px; font-weight: bold; font-family: monospace;
+  min-height: 26px; text-align: center; margin-top: 10px;
+}
+#msg {
+  font-size: 13px; min-height: 20px; text-align: center;
+  margin-top: 4px; color: #185FA5;
+}
+#status {
+  margin-top: 6px; font-size: 14px; color: #555;
+  font-family: monospace; text-align: center; min-height: 22px;
+}
+#hint { font-size: 11px; color: #999; margin-top: 8px; }
+
+button {
+  margin-top: 12px; padding: 6px 18px; border-radius: 6px;
+  border: 1.5px solid #ccc; background: #e8e8e8; color: #333;
+  font-size: 13px; cursor: pointer;
+}
+button:hover { background: #ddd; }
+
+.button-container {
+  display: flex;      /* 横並びにする */
+  gap: 10px;          /* ボタン同士の間隔 */
+  justify-content: center; /* 中央寄せ（左寄せなら flex-start） */
+}

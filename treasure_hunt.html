@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宝探しゲーム 7×7</title>
+  <link rel="stylesheet" href="treasure_hunt.css">
+  
+</head>
+<body>
+  <h1>💎 宝探しゲーム 7×7</h1>
+
+  <div id="game" tabindex="0">
+    <table id="grid-table"></table>               
+    <div id="pos"></div>
+    <div id="msg"></div>
+    <div id="status">現在の所持金: </div>
+    <div class="button-container">
+      <button onclick="survey('diamond')">ダイヤ調査</button>
+      <button onclick="survey('gold')">金塊調査</button>
+      <button onclick="dig()">発掘</button>
+    </div>
+  
+    <div id="hint">矢印キーで移動 / Enterで発掘</div>
+  
+    <button onclick="initGame()">🔄 スタート</button>
+  
+  </div>
+
+  <script src="treasure_hunt.js"></script>
+</body>
+</html>
